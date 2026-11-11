@@ -47,7 +47,17 @@ Note: the first start of `spacenav-ws.service` downloads the package from PyPI i
 
 ## Battery charge limit
 
-On Framework laptops the image hands charge control to the OS: "Preserve battery health" (GNOME Settings → Power, or the Quick Settings toggle) holds the battery between 60% and 70%. Set the BIOS charge limit to 100% once, otherwise the lower of the two limits wins and "Maximize charge" cannot reach a full charge.
+On Framework laptops, set the charge limit in the BIOS (70%). The EC enforces it on its own, across suspend and reboots. GNOME's "Preserve battery health" is not available: the Linux charge-control path (`cros_charge_control`) is ignored by current Framework EC firmware ([FrameworkComputer/SoftwareFirmwareIssueTracker#85](https://github.com/FrameworkComputer/SoftwareFirmwareIssueTracker/issues/85)).
+
+To charge fully without rebooting into the BIOS, the image ships [`framework_tool`](https://github.com/FrameworkComputer/framework-system):
+
+```sh
+sudo framework_tool --charge-limit 100   # allow a full charge
+sudo framework_tool --charge-limit 70    # back to the limit
+sudo framework_tool --charge-limit       # show the current limit
+```
+
+The BIOS value is the persistent one; a limit set with `framework_tool` may not survive a reboot.
 
 ## ISO
 

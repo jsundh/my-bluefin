@@ -37,6 +37,10 @@ modules:
         - lm_sensors
         - openldap-devel
 
+  - type: script
+    scripts:
+      - install-framework-tool.sh
+
   - type: default-flatpaks
     configurations:
       - scope: system
@@ -66,7 +70,6 @@ modules:
     install:
       - 1460  # Vitals
       - 8675  # Automatic Theme Switcher
-      - 8389  # Preserve Battery Health
 
   - type: gschema-overrides
 
