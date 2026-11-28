@@ -69,7 +69,6 @@ modules:
   - type: gnome-extensions
     install:
       - 1460  # Vitals
-      - 8675  # Automatic Theme Switcher
 
   - type: gschema-overrides
 
