@@ -1,0 +1,2 @@
+# USB4 CLx low-power link states drop the LG 40WT95UF link on the Framework 13 AMD.
+kargs = ["thunderbolt.clx=0"]
